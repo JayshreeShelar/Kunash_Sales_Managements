@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Kunash Sales</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-page="reports" data-title="Reports" data-roles="ADMIN">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <div class="main-col">
+      <div id="topbar-mount"></div>
+      <main class="content">
+        <div class="page-head">
+          <div><h2>Reports</h2><p>Sales, inventory, outstanding, payment collection, returns and low-stock reports with CSV export.</p></div>
+          <button class="btn btn-gold" id="export-btn"></button>
+        </div>
+        <div class="card">
+          <div class="tabs" id="tabs"></div>
+          <div class="filters" id="filters">
+            <div class="f" id="from-wrap"><label class="lbl">From date</label><input class="inp" type="date" id="from"></div>
+            <div class="f" id="to-wrap"><label class="lbl">To date</label><input class="inp" type="date" id="to"></div>
+            <button class="btn btn-primary" id="run">Run report</button>
+            <button class="btn" id="clear">Clear dates</button>
+            <span class="muted" id="no-date" style="align-self:center"></span>
+          </div>
+          <div class="card-b" id="summary"></div>
+          <div class="tbl-wrap"><table class="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+          <div class="tbl-foot" id="pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/mock-backend.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/nav-sidebar.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

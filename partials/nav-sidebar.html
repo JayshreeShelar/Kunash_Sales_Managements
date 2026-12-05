@@ -1,0 +1,50 @@
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sb-brand">
+    <div class="brand-card"><div class="brand-logo"><img data-logo alt="Kunash Media"></div></div>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link" data-key="dashboard" data-href="dashboard/dashboard.html" data-roles="ADMIN" data-icon="grid">Dashboard</a>
+    <a class="sb-link" data-key="customers" data-href="customers/customers.html" data-icon="users">Customers</a>
+    <a class="sb-link" data-key="products" data-href="products/products.html" data-icon="package">Products</a>
+    <a class="sb-link" data-key="categories" data-href="categories/categories.html" data-icon="tag">Categories</a>
+    <a class="sb-link" data-key="inventory" data-href="inventory/inventory.html" data-icon="layers">Inventory</a>
+    <a class="sb-link" data-key="sales-orders" data-href="sales-orders/sales-orders.html" data-icon="cart">Sales Orders</a>
+    <a class="sb-link" data-key="invoices" data-href="invoices/invoices.html" data-icon="file">Invoices</a>
+    <a class="sb-link" data-key="payments" data-href="payments/payments.html" data-icon="card">Payments</a>
+    <a class="sb-link" data-key="sales-returns" data-href="sales-returns/sales-returns.html" data-icon="undo">Sales Returns</a>
+
+    <div class="sb-divider" data-roles="ADMIN"></div>
+    <a class="sb-link" data-key="reports" data-href="reports/reports.html" data-roles="ADMIN" data-icon="chart">Reports</a>
+    <a class="sb-link" data-key="audit-logs" data-href="audit-logs/audit-logs.html" data-roles="ADMIN" data-icon="clipboard">Audit Logs</a>
+    <a class="sb-link" data-key="users" data-href="users/users.html" data-roles="ADMIN" data-icon="user">Users</a>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="avatar" id="sb-avatar">U</div>
+      <div class="sb-who"><b id="sb-name">User</b><span id="sb-role"></span></div>
+    </div>
+    <button class="btn btn-sm sb-logout" id="logout-btn" title="Logout"></button>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="tb-search" id="tb-search" role="search">
+    <span id="tb-search-ic"></span>
+    <input type="search" id="tb-search-input" placeholder="Search here…" autocomplete="off" aria-label="Search pages" aria-controls="tb-results">
+    <div class="tb-results hidden" id="tb-results" role="listbox"></div>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="tb-pop" id="tb-notif">
+    <button class="tb-icon" id="tb-bell" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"></button>
+    <div class="tb-pop-menu hidden" id="tb-bell-menu"><b>Notifications</b><span class="muted">You have no new notifications.</span></div>
+  </div>
+  <button class="tb-icon" id="tb-full" type="button" aria-label="Toggle full screen" title="Full screen"></button>
+  <div class="profile" id="profile">
+    <button class="profile-btn" id="profile-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu">
+      <span class="avatar" id="tb-avatar">U</span>
+      <span class="who" id="tb-name"></span>
+      <span class="chev" id="tb-chev"></span>
+    </button>
+    <div class="profile-menu hidden" id="profile-menu" role="menu"></div>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Logs · Kunash Sales</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-page="audit-logs" data-title="Audit Logs" data-roles="ADMIN">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <div class="main-col">
+      <div id="topbar-mount"></div>
+      <main class="content">
+        <div class="page-head">
+          <div><h2>Audit Logs</h2><p>Trail of important financial and inventory transactions, newest first as returned by the backend.</p></div>
+          <button class="btn" id="refresh"></button>
+        </div>
+        <div class="card">
+          <div class="filters"><div class="f"><label class="lbl">Search</label><input class="inp" id="f-search" placeholder="Reference, description, user"></div><div class="f"><label class="lbl">Action</label><select class="inp" id="f-action"><option value="">All actions</option><option>SALES_ORDER_CONFIRMED</option><option>SALES_ORDER_CANCELLED</option><option>STOCK_ADJUSTED</option><option>INVOICE_GENERATED</option><option>PAYMENT_RECEIVED</option><option>SALES_RETURN_CREATED</option></select></div><div class="f"><label class="lbl">Entity</label><select class="inp" id="f-entity"><option value="">All entities</option><option>CUSTOMER</option><option>PRODUCT</option><option>SALES_ORDER</option><option>INVOICE</option><option>PAYMENT</option><option>SALES_RETURN</option></select></div><div class="f"><label class="lbl">From</label><input class="inp" type="date" id="f-from"></div><div class="f"><label class="lbl">To</label><input class="inp" type="date" id="f-to"></div><div class="f" style="min-width:110px;flex-basis:110px"><label class="lbl">Per page</label><select class="inp" id="size"><option>20</option><option>50</option><option>100</option></select></div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Date</th><th>Action</th><th>Entity</th><th>Reference</th><th>Description</th><th>Performed by</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/mock-backend.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/nav-sidebar.js"></script>
+  <script src="audit-logs.js"></script>
+</body>
+</html>

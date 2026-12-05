@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users · Kunash Sales</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-page="users" data-title="Users" data-roles="ADMIN">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <div class="main-col">
+      <div id="topbar-mount"></div>
+      <main class="content">
+        <div class="page-head">
+          <div><h2>User Management</h2><p>Sales Executive accounts. Create, edit, deactivate accounts and reset passwords.</p></div>
+          <button class="btn btn-primary" id="add-btn"></button>
+        </div>
+        <div class="card">
+          <div class="filters"><div class="f grow search-wrap"><label class="lbl">Filter list</label><input class="inp" id="f-search" placeholder="Filter by name or email…"></div></div>
+          <div class="tbl-wrap">
+            <table class="tbl"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table>
+          </div>
+          <div class="tbl-foot"><span class="muted" id="count"></span></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/mock-backend.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/nav-sidebar.js"></script>
+  <script src="users.js"></script>
+</body>
+</html>

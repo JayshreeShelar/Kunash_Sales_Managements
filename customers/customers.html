@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers · Kunash Sales</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-page="customers" data-title="Customers" data-roles="">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <div class="main-col">
+      <div id="topbar-mount"></div>
+      <main class="content">
+        <div class="page-head">
+          <div><h2>Customer Management</h2><p>Add, edit, search and review customers, their GST details and transaction history.</p></div>
+          <button class="btn btn-primary" id="add-btn"></button>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <div class="f grow search-wrap"><label class="lbl">Search</label><input class="inp" id="f-search" placeholder="Name, code, phone, email…"></div>
+            <div class="f"><label class="lbl">GST type</label>
+              <select class="inp" id="f-gst"><option value="">All</option><option value="GST">GST</option><option value="NON_GST">Non-GST</option></select></div>
+            <div class="f"><label class="lbl">Status</label>
+              <select class="inp" id="f-active"><option value="">All</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+            <div class="f"><label class="lbl">Sort by</label>
+              <select class="inp" id="f-sort"><option value="createdAt">Created date</option><option value="name">Name</option><option value="customerCode">Customer code</option></select></div>
+            <div class="f" style="min-width:110px;flex-basis:110px"><label class="lbl">Order</label>
+              <select class="inp" id="f-dir"><option value="desc">Descending</option><option value="asc">Ascending</option></select></div>
+            <div class="f" style="min-width:90px;flex-basis:90px"><label class="lbl">Per page</label>
+              <select class="inp" id="f-size"><option>10</option><option>25</option><option>50</option></select></div>
+            <button class="btn" id="f-reset">Reset</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Code</th><th>Name</th><th>Phone</th><th>Email</th><th>GST</th><th>Status</th><th class="r">Actions</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/mock-backend.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/nav-sidebar.js"></script>
+  <script src="customers.js"></script>
+</body>
+</html>

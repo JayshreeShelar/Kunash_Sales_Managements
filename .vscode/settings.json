@@ -1,0 +1,9 @@
+{
+  // Live Server (ritwickdey) forwards /api/* to the Spring Boot backend, so no CORS is needed.
+  // Change the port below if your backend does not run on 9093.
+  "liveServer.settings.proxy": {
+    "enable": true,
+    "baseUri": "/api",
+    "proxyUri": "http://localhost:9093/api"
+  }
+}

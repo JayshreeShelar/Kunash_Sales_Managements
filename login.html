@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Kunash Sales</title>
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-hero">
+      <div class="brand-card"><div class="brand-logo"><img src="assets/img/kunash-logo.png" alt="Kunash Media"></div></div>
+      <div>
+        <div class="role-chip" style="display:inline-block">Kunash Sales</div>
+        <h1>Smart <span>Sales, Inventory &amp; Payment</span> Management</h1>
+        <p>Customers, products, stock, sales orders, invoices, payments and returns, together in one secure workspace.</p>
+      </div>
+      <div style="color:#A9A9A9;font-size:12px">&copy; Kunash Media Solutions</div>
+    </section>
+
+    <section class="login-form-wrap">
+      <div class="card login-card">
+        <div class="brand-card"><div class="brand-logo"><img src="assets/img/kunash-logo.png" alt="Kunash Media"></div></div>
+        <h2>Welcome back</h2>
+        <p class="muted" style="margin:0 0 20px">Sign in with your Admin or Sales Executive account.</p>
+        <div id="notice" class="alert alert-info hidden"></div>
+        <form id="login-form" novalidate>
+          <div data-alert class="alert alert-danger hidden"></div>
+          <div style="margin-bottom:14px">
+            <label class="lbl" for="email">Email</label>
+            <input class="inp" id="email" name="email" type="email" autocomplete="username" placeholder="you@company.com" required>
+            <div class="field-err" data-err="email"></div>
+          </div>
+          <div style="margin-bottom:20px">
+            <label class="lbl" for="password">Password</label>
+            <div class="pw-wrap">
+              <input class="inp" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <button type="button" id="toggle-pw" aria-label="Show password">Show</button>
+            </div>
+            <div class="field-err" data-err="password"></div>
+          </div>
+          <button class="btn btn-primary" id="login-btn" type="submit" style="width:100%;padding:10px">Sign in</button>
+        </form>
+
+        <div id="demo-box" style="margin-top:22px;padding:14px 14px 10px;border:1px dashed #F5B27A;border-radius:10px;background:var(--soft-orange)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <b style="font-size:12.5px;color:var(--orange-dark);letter-spacing:.02em">DEMO LOGINS</b>
+            <span class="muted" style="font-size:11.5px">Click “Use” to fill the form</span>
+          </div>
+          <div id="demo-list"></div>
+          <div style="margin-top:8px;font-size:11.5px" class="muted">Dummy data is stored in this browser only.
+            <a href="#" id="reset-demo" style="color:var(--orange-dark);font-weight:600">Reset demo data</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/mock-backend.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    (function () {
+      // Already signed in with a valid token -> go to the role's home page.
+      if (!Auth.isExpired()) { window.location.replace(Auth.homePage()); return; }
+
+      var form = document.getElementById('login-form');
+      var notice = Auth.takeNotice();
+      if (notice) { var n = document.getElementById('notice'); n.textContent = notice; n.classList.remove('hidden'); }
+
+      document.getElementById('toggle-pw').onclick = function (e) {
+        var p = document.getElementById('password'), show = p.type === 'password';
+        p.type = show ? 'text' : 'password'; e.target.textContent = show ? 'Hide' : 'Show';
+      };
+
+      // Demo accounts (served by assets/js/mock-backend.js)
+      var accounts = (window.MockBackend && MockBackend.demoAccounts) || [];
+      var list = document.getElementById('demo-list');
+      if (!accounts.length) { document.getElementById('demo-box').classList.add('hidden'); }
+      list.innerHTML = accounts.map(function (a, i) {
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:' + (i ? '1px solid #FFD9B8' : '0') + '">' +
+          '<div style="min-width:0"><div style="font-weight:600;font-size:13px">' + UI.esc(a.label) + '</div>' +
+          '<div class="mono" style="font-size:12px;word-break:break-all">' + UI.esc(a.email) + '</div>' +
+          '<div class="mono" style="font-size:12px">' + UI.esc(a.password) + '</div></div>' +
+          '<button type="button" class="btn btn-sm" data-use="' + i + '">Use</button></div>';
+      }).join('');
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-use]'); if (!b) return;
+        var a = accounts[+b.getAttribute('data-use')];
+        form.email.value = a.email; form.password.value = a.password; UI.clearErrors(form);
+        document.getElementById('login-btn').focus();
+      });
+      document.getElementById('reset-demo').onclick = function (e) {
+        e.preventDefault();
+        if (window.MockBackend) { MockBackend.reset(); UI.ok('Demo data has been reset'); }
+      };
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        UI.clearErrors(form);
+        var email = form.email.value.trim(), password = form.password.value, bad = false;
+        // same rules as LoginRequestDto: email required + valid, password required
+        if (!email) { form.querySelector('[data-err=email]').textContent = 'Email is required'; bad = true; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { form.querySelector('[data-err=email]').textContent = 'Please provide a valid email address'; bad = true; }
+        if (!password) { form.querySelector('[data-err=password]').textContent = 'Password is required'; bad = true; }
+        if (bad) return;
+
+        await UI.busy(document.getElementById('login-btn'), async function () {
+          try {
+            var data = await Api.auth.login(email, password);
+            Auth.save(data);
+            window.location.replace(Auth.homePage(data.role));
+          } catch (err) { UI.formError(form, err); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

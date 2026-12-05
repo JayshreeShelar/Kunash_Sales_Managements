@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Returns · Kunash Sales</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body data-page="sales-returns" data-title="Sales Returns" data-roles="">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <div class="main-col">
+      <div id="topbar-mount"></div>
+      <main class="content">
+        <div class="page-head">
+          <div><h2>Sales Returns</h2><p>Record full or partial returns against existing invoices and review return history.</p></div>
+          <button class="btn btn-primary" id="add-btn"></button>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <div class="f grow"><label class="lbl">Invoice</label><div id="f-invoice"></div></div>
+            <button class="btn" id="f-reset">Reset</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Return no.</th><th>Date</th><th>Invoice</th><th>Customer</th><th class="r">Return amount</th><th class="r">Balance adjusted</th><th class="r">Refund</th><th>Invoice status</th><th class="r">Actions</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/mock-backend.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pickers.js"></script>
+  <script src="../assets/js/nav-sidebar.js"></script>
+  <script src="sales-returns.js"></script>
+</body>
+</html>
